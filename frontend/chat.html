@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat Panel</title>
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <div id="chat-header">
+    <span>💬 Chat Assistant</span>
+    <button onclick="closeChat()">❌</button>
+  </div>
+  <div id="chat" class="chat-window"></div>
+  <div class="chat-input-area">
+    <input id="input" placeholder="Type a message..." />
+    <button id="summarize">Summarize</button>
+    <button id="ask">Ask</button>
+    <button id="notes">Notes</button>
+  </div>
+  <script src="chat.js"></script>
+</body>
+</html>
