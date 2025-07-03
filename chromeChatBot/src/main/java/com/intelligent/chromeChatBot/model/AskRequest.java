@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AskRequest {
-    private String context;    // optional fallback
+    private String context;
     private String question;
-    private String sessionId;  // ✅ new field
+    private String sessionId; // Needed to preserve context
 }

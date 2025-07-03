@@ -9,13 +9,22 @@
     <span>💬 Chat Assistant</span>
     <button onclick="closeChat()">❌</button>
   </div>
+
   <div id="chat" class="chat-window"></div>
+
+  <!-- Input area -->
   <div class="chat-input-area">
     <input id="input" placeholder="Type a message..." />
     <button id="summarize">Summarize</button>
     <button id="ask">Ask</button>
-    <button id="notes">Notes</button>
+    <button id="notes">Save Note</button>
+    <button id="view-notes">View Notes</button>
+    <button class="web-helper-icon-btn" id="copy-page-text" title="Copy Page Text">copy-page-text</button>
   </div>
-  <script src="chat.js"></script>
+
+  <!-- Note history area -->
+  <div id="note-history" class="note-history-container"></div>
+
+  <script src="contentScript.js"></script>
 </body>
 </html>

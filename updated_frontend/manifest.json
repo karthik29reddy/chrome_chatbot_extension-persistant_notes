@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Chat Panel",
+  "version": "1.0",
+  "description": "Adds a persistent chat interface on the right side of the page.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "chat.html",
+        "chat.js",
+        "chat.css",
+        "icon.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "48": "icon.png"
+  },
+  "action": {
+    "default_title": "Smart Chat Panel",
+    "default_icon": {
+      "48": "icon.png"
+    }
+  }
+}

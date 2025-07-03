@@ -7,10 +7,7 @@ import com.intelligent.chromeChatBot.service.NoteService;
 import com.intelligent.chromeChatBot.service.SummarizationService;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/notes")
@@ -36,6 +33,18 @@ public class NoteController {
     @GetMapping
     public List<Note> getNotesByUrl(@RequestParam String url) {
         return noteService.getNotesByUrl(url);
+    }
+
+    @PutMapping("/{id}")
+    public Note updateNote(@PathVariable Long id, @RequestBody Note updatedNote) {
+        Note existing = noteService.getNoteById(id);
+        existing.setNote(updatedNote.getNote());
+        return noteService.saveNote(existing);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteNote(@PathVariable Long id) {
+        noteService.deleteNoteById(id);
     }
 
     @PostMapping("/summarize")
